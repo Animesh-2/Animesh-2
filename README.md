@@ -47,8 +47,6 @@ const animesh = {
 <img src="assets/genai.svg" alt="Voice to Gemini to Zod-validated JSON to auto-filled form" width="100%" />
 <br/><br/>
 <img src="assets/backend.svg" alt="Real-time backend architecture: NestJS, Fastify, RabbitMQ, Postgres, ClickHouse, Redis" width="100%" />
-<br/><br/>
-<img src="assets/autoapply.svg" alt="Job auto-apply bot pipeline" width="100%" />
 
 </div>
 
