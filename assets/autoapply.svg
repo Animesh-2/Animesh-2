@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" fill="none">
+  <defs>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <path id="a1" d="M150 140 H196"/><path id="a2" d="M370 140 H416"/><path id="a3" d="M590 140 H636"/><path id="a4" d="M760 140 H776"/>
+  </defs>
+  <style>
+    .t{font:700 18px 'Segoe UI',Inter,sans-serif;fill:#f1f5f9}
+    .s{font:500 12px 'Segoe UI',Inter,sans-serif;fill:#94a3b8}
+    .h{font:700 14px 'Segoe UI',Inter,sans-serif;fill:#e2e8f0}
+    .c{font:500 11px 'JetBrains Mono',monospace;fill:#94a3b8}
+    .big{font:800 30px 'Segoe UI',Inter,sans-serif}
+    .hand{transform-origin:84px 120px;animation:tick 12s linear infinite}
+    @keyframes tick{to{transform:rotate(360deg)}}
+    .hand2{transform-origin:84px 120px;animation:tick 1s steps(12) infinite}
+  </style>
+  <rect width="900" height="300" rx="20" fill="#0d1117"/>
+  <rect x=".5" y=".5" width="899" height="299" rx="19.5" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="24" y="34" class="t">🚀 Side Project · Job Auto-Apply Bot</text>
+  <text x="24" y="52" class="s">Python · Playwright · python-jobspy · Gemini — runs every morning on a 9:00 AM cron</text>
+
+  <!-- 1 clock -->
+  <g>
+    <rect x="24" y="84" width="126" height="112" rx="16" fill="#111827" stroke="#334155"/>
+    <circle cx="84" cy="120" r="26" fill="#0b1220" stroke="#60a5fa" stroke-width="2"/>
+    <g stroke="#60a5fa" stroke-width="2" stroke-linecap="round">
+      <line x1="84" y1="120" x2="84" y2="103" class="hand"/>
+      <line x1="84" y1="120" x2="95" y2="120"/>
+    </g>
+    <circle cx="84" cy="120" r="2.5" fill="#f472b6"/>
+    <text x="87" y="170" text-anchor="middle" class="h">09:00 IST</text>
+    <text x="87" y="187" text-anchor="middle" class="c">cron · daily</text>
+  </g>
+  <use href="#a1" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- 2 scrape -->
+  <g>
+    <rect x="200" y="84" width="170" height="112" rx="16" fill="#111827" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text x="285" y="108" text-anchor="middle" class="h">Scrape</text>
+    <g class="c" text-anchor="middle">
+      <text x="285" y="130">LinkedIn · Indeed</text>
+      <text x="285" y="148">Naukri · Glassdoor</text>
+    </g>
+    <text x="285" y="182" text-anchor="middle" class="big" fill="#60a5fa" style="font-size:26px">216<animate attributeName="opacity" values=".4;1;1;.4" dur="4s" repeatCount="indefinite"/></text>
+  </g>
+  <use href="#a2" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- 3 gemini -->
+  <g>
+    <rect x="420" y="84" width="170" height="112" rx="16" fill="#111827" stroke="#a78bfa" stroke-opacity=".6"/>
+    <text x="505" y="108" text-anchor="middle" class="h">Gemini scores</text>
+    <text x="505" y="126" text-anchor="middle" class="c">resume ↔ job description</text>
+    <g>
+      <rect x="440" y="140" width="130" height="10" rx="5" fill="#1e293b"/>
+      <rect x="440" y="140" width="0" height="10" rx="5" fill="url(#acc)"><animate attributeName="width" values="0;130;130;0" keyTimes="0;.6;.9;1" dur="4s" repeatCount="indefinite"/></rect>
+      <text x="505" y="178" text-anchor="middle" class="c" style="fill:#c4b5fd">score 0–100 per job</text>
+    </g>
+  </g>
+  <use href="#a3" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- 4 shortlist -->
+  <g>
+    <rect x="640" y="84" width="120" height="112" rx="16" fill="#111827" stroke="#34d399" stroke-opacity=".7"/>
+    <text x="700" y="108" text-anchor="middle" class="h">Shortlist</text>
+    <text x="700" y="126" text-anchor="middle" class="c">score ≥ 65</text>
+    <text x="700" y="172" text-anchor="middle" class="big" fill="#34d399">42<animate attributeName="opacity" values=".4;1;1;.4" dur="4s" begin="1s" repeatCount="indefinite"/></text>
+  </g>
+  <use href="#a4" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- 5 apply -->
+  <g>
+    <rect x="780" y="84" width="96" height="112" rx="16" fill="url(#acc)" fill-opacity=".14" stroke="#f472b6" stroke-opacity=".7"/>
+    <text x="828" y="132" text-anchor="middle" style="font-size:30px">✅</text>
+    <text x="828" y="162" text-anchor="middle" class="h">Review</text>
+    <text x="828" y="180" text-anchor="middle" class="c">&amp; apply</text>
+  </g>
+
+  <g>
+    <circle r="4" fill="#60a5fa"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></circle>
+    <circle r="4" fill="#60a5fa"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></circle>
+    <circle r="4" fill="#a78bfa"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></circle>
+    <circle r="4" fill="#34d399"><animateMotion dur=".8s" begin=".9s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></circle>
+  </g>
+
+  <!-- stage tags + funnel footer -->
+  <rect x="24" y="224" width="852" height="52" rx="14" fill="#111827" stroke="#334155"/>
+  <text x="44" y="246" class="c" style="fill:#e2e8f0">📊 One real run:</text>
+  <text x="170" y="246" class="c">216 jobs scraped  →  42 shortlisted by AI  →  results saved to applied_jobs.csv</text>
+  <text x="44" y="264" class="c">Rate-limit aware (Gemini free tier) · dedupes already-seen jobs · human confirms before any submit</text>
+</svg>

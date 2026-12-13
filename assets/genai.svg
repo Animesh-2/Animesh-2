@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" fill="none">
+  <defs>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <radialGradient id="gem" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".8"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <style>
+    .t{font:700 18px 'Segoe UI',Inter,sans-serif;fill:#f1f5f9}
+    .s{font:500 12px 'Segoe UI',Inter,sans-serif;fill:#94a3b8}
+    .h{font:700 13px 'Segoe UI',Inter,sans-serif;fill:#e2e8f0}
+    .c{font:500 11.5px 'JetBrains Mono',monospace;fill:#94a3b8}
+    .k{fill:#67e8f9}.v{fill:#fbbf24}.p{fill:#f472b6}
+    .spark{transform-origin:330px 170px;animation:sp 6s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    .breathe{transform-origin:330px 170px;animation:br 2.4s ease-in-out infinite}
+    @keyframes br{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  </style>
+  <rect width="900" height="330" rx="20" fill="#0d1117"/>
+  <rect x=".5" y=".5" width="899" height="329" rx="19.5" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="24" y="34" class="t">🤖 Voice → Gemini → Structured Clinical Forms</text>
+  <text x="24" y="52" class="s">Dictation to auto-filled forms · strict Zod / JSON-schema extraction (illustrative flow)</text>
+
+  <!-- 1 mic + waveform -->
+  <g>
+    <rect x="24" y="84" width="170" height="210" rx="16" fill="#111827" stroke="#334155"/>
+    <text x="109" y="108" text-anchor="middle" class="h">1 · Voice</text>
+    <circle cx="109" cy="170" r="30" fill="#ef4444" fill-opacity=".15" stroke="#ef4444"><animate attributeName="r" values="30;38;30" dur="1.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <rect x="102" y="150" width="14" height="28" rx="7" fill="#f87171"/>
+    <path d="M96 170 a13 13 0 0 0 26 0 M109 183 v10" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#60a5fa" id="bars">
+      <rect x="42" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="8;40;14;32;8" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="256;240;253;244;256" dur="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="56" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="30;10;38;12;30" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="245;255;241;254;245" dur="1.1s" repeatCount="indefinite"/></rect>
+      <rect x="70" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="14;36;8;28;14" dur=".9s" repeatCount="indefinite"/><animate attributeName="y" values="253;242;256;246;253" dur=".9s" repeatCount="indefinite"/></rect>
+      <rect x="84" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="36;12;30;8;36" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="242;254;245;256;242" dur="1.2s" repeatCount="indefinite"/></rect>
+      <rect x="98" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="10;34;12;38;10" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="255;243;254;241;255" dur="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="112" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="28;8;36;14;28" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="246;256;242;253;246" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="126" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="12;32;10;38;12" dur=".95s" repeatCount="indefinite"/><animate attributeName="y" values="254;245;255;241;254" dur=".95s" repeatCount="indefinite"/></rect>
+      <rect x="140" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="34;14;28;8;34" dur="1.15s" repeatCount="indefinite"/><animate attributeName="y" values="243;253;246;256;243" dur="1.15s" repeatCount="indefinite"/></rect>
+      <rect x="154" y="236" width="6" height="12" rx="3"><animate attributeName="height" values="8;30;12;36;8" dur="1.05s" repeatCount="indefinite"/><animate attributeName="y" values="256;246;254;242;256" dur="1.05s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+
+  <!-- arrow 1 -->
+  <path d="M194 190 H236" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <circle r="3.5" fill="#60a5fa"><animateMotion dur="1.2s" repeatCount="indefinite" path="M194 190 H236"/></circle>
+
+  <!-- 2 Gemini -->
+  <g>
+    <rect x="240" y="84" width="180" height="210" rx="16" fill="#111827" stroke="#a78bfa" stroke-opacity=".6"/>
+    <text x="330" y="108" text-anchor="middle" class="h">2 · Gemini API</text>
+    <circle cx="330" cy="190" r="62" fill="url(#gem)" class="breathe"/>
+    <g class="spark">
+      <circle cx="330" cy="190" r="44" stroke="#a78bfa" stroke-opacity=".4" stroke-dasharray="3 7"/>
+      <circle cx="374" cy="190" r="4" fill="#f472b6"/><circle cx="286" cy="190" r="3" fill="#60a5fa"/>
+    </g>
+    <path d="M330 160 C332 180 340 188 360 190 C340 192 332 200 330 220 C328 200 320 192 300 190 C320 188 328 180 330 160Z" fill="url(#acc)" class="breathe"/>
+    <text x="330" y="274" text-anchor="middle" class="c">transcript → entities</text>
+  </g>
+
+  <path d="M420 190 H462" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <circle r="3.5" fill="#a78bfa"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite" path="M420 190 H462"/></circle>
+
+  <!-- 3 JSON / Zod -->
+  <g>
+    <rect x="466" y="84" width="200" height="210" rx="16" fill="#111827" stroke="#334155"/>
+    <text x="566" y="108" text-anchor="middle" class="h">3 · Zod-validated JSON</text>
+    <g font-family="JetBrains Mono,monospace" font-size="11.5">
+      <text x="484" y="140" class="c">{</text>
+      <text x="496" y="162" class="c"><tspan class="k">"complaint"</tspan>: <tspan class="v">"…"</tspan>,<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.18;.26;.92;1" dur="7s" repeatCount="indefinite"/></text>
+      <text x="496" y="184" class="c"><tspan class="k">"findings"</tspan>: <tspan class="v">[…]</tspan>,<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.30;.38;.92;1" dur="7s" repeatCount="indefinite"/></text>
+      <text x="496" y="206" class="c"><tspan class="k">"impression"</tspan>: <tspan class="v">"…"</tspan>,<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.42;.50;.92;1" dur="7s" repeatCount="indefinite"/></text>
+      <text x="496" y="228" class="c"><tspan class="k">"followUp"</tspan>: <tspan class="v">"…"</tspan><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.54;.62;.92;1" dur="7s" repeatCount="indefinite"/></text>
+      <text x="484" y="250" class="c">}</text>
+    </g>
+    <g>
+      <rect x="484" y="262" width="164" height="22" rx="11" fill="#10b981" fill-opacity=".15" stroke="#10b981"/>
+      <text x="566" y="277" text-anchor="middle" style="font:700 11px 'Segoe UI',sans-serif;fill:#34d399">✔ schema valid<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.66;.72;.92;1" dur="7s" repeatCount="indefinite"/></text>
+    </g>
+  </g>
+
+  <path d="M666 190 H708" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+  <circle r="3.5" fill="#34d399"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" path="M666 190 H708"/></circle>
+
+  <!-- 4 form -->
+  <g>
+    <rect x="712" y="84" width="164" height="210" rx="16" fill="#111827" stroke="#334155"/>
+    <text x="794" y="108" text-anchor="middle" class="h">4 · Auto-filled form</text>
+    <g>
+      <rect x="730" y="126" width="128" height="26" rx="6" fill="#0b1220" stroke="#334155"/>
+      <rect x="734" y="132" width="0" height="14" rx="4" fill="#60a5fa"><animate attributeName="width" values="0;0;118;118;0" keyTimes="0;.18;.28;.92;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="730" y="162" width="128" height="26" rx="6" fill="#0b1220" stroke="#334155"/>
+      <rect x="734" y="168" width="0" height="14" rx="4" fill="#a78bfa"><animate attributeName="width" values="0;0;96;96;0" keyTimes="0;.30;.40;.92;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="730" y="198" width="128" height="26" rx="6" fill="#0b1220" stroke="#334155"/>
+      <rect x="734" y="204" width="0" height="14" rx="4" fill="#f472b6"><animate attributeName="width" values="0;0;108;108;0" keyTimes="0;.42;.52;.92;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="730" y="234" width="128" height="26" rx="6" fill="#0b1220" stroke="#334155"/>
+      <rect x="734" y="240" width="0" height="14" rx="4" fill="#fbbf24"><animate attributeName="width" values="0;0;70;70;0" keyTimes="0;.54;.64;.92;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="760" y="268" width="68" height="18" rx="9" fill="url(#acc)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.68;.74;.92;1" dur="7s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+  <text x="450" y="318" text-anchor="middle" class="s">hands-free dictation  →  entities  →  validated data  →  a filled form</text>
+</svg>

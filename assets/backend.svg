@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" fill="none">
+  <defs>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <path id="p1" d="M130 170 H228"/>
+    <path id="p2" d="M352 170 H410"/>
+    <path id="p3" d="M540 150 C580 150 590 90 640 90 H680"/>
+    <path id="p4" d="M540 170 H680"/>
+    <path id="p5" d="M540 190 C580 190 590 250 640 250 H680"/>
+    <path id="p6" d="M290 215 V300 H80 V215"/>
+  </defs>
+  <style>
+    .t{font:700 18px 'Segoe UI',Inter,sans-serif;fill:#f1f5f9}
+    .s{font:500 12px 'Segoe UI',Inter,sans-serif;fill:#94a3b8}
+    .h{font:700 14px 'Segoe UI',Inter,sans-serif;fill:#e2e8f0}
+    .c{font:500 11px 'JetBrains Mono',monospace;fill:#94a3b8}
+  </style>
+  <rect width="900" height="360" rx="20" fill="#0d1117"/>
+  <rect x=".5" y=".5" width="899" height="359" rx="19.5" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="24" y="34" class="t">⚡ Real-time Backend Architecture</text>
+  <text x="24" y="52" class="s">NestJS / Fastify microservices · RabbitMQ · Postgres · ClickHouse · Redis · SSE &amp; WebSockets (illustrative)</text>
+
+  <!-- client -->
+  <rect x="24" y="130" width="106" height="80" rx="14" fill="#111827" stroke="#60a5fa" stroke-opacity=".7"/>
+  <text x="77" y="164" text-anchor="middle" class="h">Web client</text>
+  <text x="77" y="184" text-anchor="middle" class="c">React · Next.js</text>
+  <circle cx="40" cy="146" r="3" fill="#ef4444"/><circle cx="50" cy="146" r="3" fill="#fbbf24"/><circle cx="60" cy="146" r="3" fill="#34d399"/>
+
+  <!-- gateway -->
+  <rect x="228" y="120" width="124" height="100" rx="14" fill="#111827" stroke="#e0234e" stroke-opacity=".8"/>
+  <text x="290" y="156" text-anchor="middle" class="h">API Gateway</text>
+  <text x="290" y="176" text-anchor="middle" class="c">NestJS · Fastify</text>
+  <text x="290" y="196" text-anchor="middle" class="c">Zod · Prisma</text>
+
+  <!-- rabbit queue -->
+  <rect x="410" y="130" width="130" height="80" rx="14" fill="#111827" stroke="#ff6600" stroke-opacity=".8"/>
+  <text x="475" y="152" text-anchor="middle" class="h">RabbitMQ</text>
+  <g>
+    <rect x="422" y="168" width="22" height="26" rx="4" fill="#ff6600" fill-opacity=".25" stroke="#ff6600"/>
+    <rect x="450" y="168" width="22" height="26" rx="4" fill="#ff6600" fill-opacity=".25" stroke="#ff6600"/>
+    <rect x="478" y="168" width="22" height="26" rx="4" fill="#ff6600" fill-opacity=".25" stroke="#ff6600"/>
+    <rect x="506" y="168" width="22" height="26" rx="4" fill="#ff6600" fill-opacity=".25" stroke="#ff6600"/>
+    <rect x="422" y="168" width="22" height="26" rx="4" fill="#ff6600"><animate attributeName="x" values="422;450;478;506;506" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;1;0" dur="3.2s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- datastores -->
+  <g>
+    <g transform="translate(680,60)">
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#1e3a8a" stroke="#60a5fa"/><path d="M0 14 V56 A60 14 0 0 0 120 56 V14" fill="#172554" stroke="#60a5fa"/><ellipse cx="60" cy="56" rx="60" ry="0.1" opacity="0"/>
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#1e3a8a" stroke="#60a5fa"/>
+      <text x="60" y="44" text-anchor="middle" class="h">PostgreSQL</text><text x="60" y="60" text-anchor="middle" class="c">transactional</text>
+    </g>
+    <g transform="translate(680,140)">
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#713f12" stroke="#facc15"/><path d="M0 14 V56 A60 14 0 0 0 120 56 V14" fill="#422006" stroke="#facc15"/>
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#713f12" stroke="#facc15"/>
+      <text x="60" y="44" text-anchor="middle" class="h">ClickHouse</text><text x="60" y="60" text-anchor="middle" class="c">analytics</text>
+    </g>
+    <g transform="translate(680,220)">
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#7f1d1d" stroke="#f87171"/><path d="M0 14 V56 A60 14 0 0 0 120 56 V14" fill="#450a0a" stroke="#f87171"/>
+      <ellipse cx="60" cy="14" rx="60" ry="14" fill="#7f1d1d" stroke="#f87171"/>
+      <text x="60" y="44" text-anchor="middle" class="h">Redis</text><text x="60" y="60" text-anchor="middle" class="c">cache · pub/sub</text>
+    </g>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <use href="#p1" marker-end="url(#ah)"/><use href="#p2" marker-end="url(#ah)"/>
+    <use href="#p3" marker-end="url(#ah)"/><use href="#p4" marker-end="url(#ah)"/><use href="#p5" marker-end="url(#ah)"/>
+  </g>
+  <path id="ret" d="M290 220 V300 H77 V210" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#ah)"/>
+  <text x="24" y="326" class="c" style="fill:#67e8f9">SSE · WebSocket  →  zero-latency stream back to the client</text>
+
+  <g>
+    <circle r="4" fill="#60a5fa"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="4" fill="#e0234e"><animateMotion dur="1.2s" begin=".5s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="4" fill="#60a5fa"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="4" fill="#facc15"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+    <circle r="4" fill="#f87171"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+    <circle r="4.5" fill="#22d3ee"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#ret"/></animateMotion></circle>
+    <circle r="4.5" fill="#22d3ee"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#ret"/></animateMotion></circle>
+  </g>
+  <text x="620" y="338" class="c">request · queue · persist · stream back</text>
+</svg>

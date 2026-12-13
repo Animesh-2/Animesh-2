@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" fill="none">
+<defs>
+<linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<radialGradient id="body" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#4b5363"/><stop offset=".7" stop-color="#2a303b"/><stop offset="1" stop-color="#14181f"/></radialGradient>
+<radialGradient id="lung" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#05070a"/><stop offset=".8" stop-color="#0c1017"/><stop offset="1" stop-color="#232a35"/></radialGradient>
+<linearGradient id="scan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".9"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter>
+<clipPath id="vp"><rect x="20" y="64" width="400" height="290" rx="6"/></clipPath>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+</defs>
+<style>
+.t{font:700 18px 'Segoe UI',Inter,sans-serif;fill:#f1f5f9}
+.s{font:500 12px 'Segoe UI',Inter,sans-serif;fill:#94a3b8}
+.ov{font:600 12px 'JetBrains Mono',monospace;fill:#fbbf24}
+.ov2{font:600 12px 'JetBrains Mono',monospace;fill:#67e8f9}
+.bx{font:700 14px 'Segoe UI',Inter,sans-serif;fill:#e2e8f0}
+.bs{font:500 11px 'JetBrains Mono',monospace;fill:#94a3b8}
+</style>
+<rect width="900" height="380" rx="20" fill="#0d1117"/>
+<rect x=".5" y=".5" width="899" height="379" rx="19.5" stroke="#ffffff" stroke-opacity=".08"/>
+<text x="24" y="34" class="t">🩺 Medical Imaging in the Browser</text>
+<text x="24" y="52" class="s">DICOM / NIfTI diagnostic viewing · Cornerstone3D + OHIF · GPU volume rendering (illustrative render)</text>
+
+<!-- viewer frame -->
+<rect x="20" y="64" width="400" height="290" rx="6" fill="#000"/>
+<g clip-path="url(#vp)">
+  <g transform="translate(220,205)">
+    <ellipse rx="158" ry="112" fill="url(#body)" stroke="#59627a" stroke-width="2"/>
+    <ellipse rx="140" ry="97" fill="none" stroke="#6b7488" stroke-opacity=".5" stroke-dasharray="2 5"/>
+    <ellipse cx="-58" cy="-6" rx="46" ry="62" fill="url(#lung)"/>
+    <ellipse cx="58" cy="-6" rx="46" ry="62" fill="url(#lung)"/>
+    <path d="M-80 -30 q18 -14 36 6 M-80 -4 q18 -14 36 6 M-80 22 q18 -14 36 6 M44 -24 q18 -20 36 -6 M44 2 q18 -20 36 -6 M44 28 q18 -20 36 -6" stroke="#2d3646" stroke-width="2"/>
+    <ellipse cx="6" cy="14" rx="30" ry="30" fill="#7b8396" fill-opacity=".55"><animate attributeName="ry" values="30;32;30" dur="1.1s" repeatCount="indefinite"/><animate attributeName="rx" values="30;31.5;30" dur="1.1s" repeatCount="indefinite"/></ellipse>
+    <circle cx="0" cy="82" r="15" fill="#cbd2df" fill-opacity=".85"/>
+    <circle cx="0" cy="82" r="6" fill="#0b0e14"/>
+    <path d="M-12 70 q-18 4 -26 -6 M12 70 q18 4 26 -6" stroke="#cbd2df" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="20" y="64" width="400" height="290" filter="url(#noise)"/>
+  <!-- scan line -->
+  <rect x="20" y="64" width="400" height="26" fill="url(#scan)" opacity=".7"><animate attributeName="y" values="40;340;40" dur="8s" repeatCount="indefinite"/></rect>
+  <!-- crosshair -->
+  <g stroke="#facc15" stroke-opacity=".75" stroke-dasharray="4 4">
+    <line x1="20" y1="205" x2="420" y2="205"><animate attributeName="y1" values="205;190;205;218;205" dur="8s" repeatCount="indefinite"/><animate attributeName="y2" values="205;190;205;218;205" dur="8s" repeatCount="indefinite"/></line>
+    <line x1="220" y1="64" x2="220" y2="354"><animate attributeName="x1" values="220;236;220;206;220" dur="8s" repeatCount="indefinite"/><animate attributeName="x2" values="220;236;220;206;220" dur="8s" repeatCount="indefinite"/></line>
+  </g>
+  <!-- ruler measurement -->
+  <g>
+    <line x1="150" y1="130" x2="292" y2="130" stroke="#22d3ee" stroke-width="1.5"/>
+    <line x1="150" y1="124" x2="150" y2="136" stroke="#22d3ee"/><line x1="292" y1="124" x2="292" y2="136" stroke="#22d3ee"/>
+    <text x="221" y="122" text-anchor="middle" class="ov2">142.8 mm<animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></text>
+  </g>
+</g>
+<rect x="20" y="64" width="400" height="290" rx="6" stroke="#334155"/>
+<text x="34" y="86" class="ov">W: 400  L: 40</text>
+<text x="34" y="102" class="ov">Axial · CT</text>
+<text x="406" y="86" text-anchor="end" class="ov">DICOM</text>
+<text x="406" y="102" text-anchor="end" class="ov">Zoom 1.0×</text>
+<text x="34" y="338" class="ov" opacity="0">Slice 96 / 256<animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;0.001;0.125;0.126;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 104 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.125;0.125;0.250;0.250;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 112 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.250;0.250;0.375;0.375;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 120 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.375;0.375;0.500;0.500;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 128 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.500;0.500;0.625;0.625;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 136 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.625;0.625;0.750;0.750;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 144 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.750;0.750;0.875;0.875;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="34" y="338" class="ov" opacity="0">Slice 152 / 256<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.875;0.875;1.000;1.000;1" dur="8s" repeatCount="indefinite"/></text>
+<text x="406" y="338" text-anchor="end" class="ov">3D · WebGL</text>
+<!-- slice slider -->
+<rect x="410" y="120" width="4" height="190" rx="2" fill="#1e293b"/>
+<circle cx="412" cy="120" r="6" fill="#22d3ee"><animate attributeName="cy" values="120;310;120" dur="8s" repeatCount="indefinite"/></circle>
+
+<!-- pipeline -->
+<g transform="translate(470,0)">
+  <text x="0" y="90" class="s">DICOMweb pipeline</text>
+  <g>
+    <rect x="0" y="104" width="410" height="48" rx="12" fill="#111827" stroke="#334155"/>
+    <text x="18" y="125" class="bx">PACS / DICOMweb server</text><text x="18" y="142" class="bs">studies · series · instances</text>
+    <rect x="0" y="176" width="195" height="48" rx="12" fill="#111827" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text x="16" y="197" class="bx">QIDO-RS</text><text x="16" y="214" class="bs">query studies</text>
+    <rect x="215" y="176" width="195" height="48" rx="12" fill="#111827" stroke="#a78bfa" stroke-opacity=".6"/>
+    <text x="231" y="197" class="bx">WADO-RS</text><text x="231" y="214" class="bs">stream pixel data</text>
+    <rect x="0" y="248" width="410" height="48" rx="12" fill="#111827" stroke="#22d3ee" stroke-opacity=".7"/>
+    <text x="18" y="269" class="bx">Cornerstone3D</text><text x="18" y="286" class="bs">GPU volume rendering · MPR · tools</text>
+    <rect x="0" y="320" width="410" height="34" rx="12" fill="url(#acc)" fill-opacity=".18" stroke="#f472b6" stroke-opacity=".6"/>
+    <text x="205" y="342" text-anchor="middle" class="bx">OHIF Viewer · clinician UI</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)">
+    <path d="M97 152 V176"/><path d="M312 152 V176"/><path d="M97 224 V248"/><path d="M312 224 V248"/>
+    <path d="M205 296 V320"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M97 152 V176"/></circle>
+    <circle r="3.5" fill="#a78bfa"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite" path="M312 152 V176"/></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M97 224 V248"/></circle>
+    <circle r="3.5" fill="#a78bfa"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="M312 224 V248"/></circle>
+    <circle r="3.5" fill="#f472b6"><animateMotion dur="1.2s" repeatCount="indefinite" path="M205 296 V320"/></circle>
+  </g>
+</g>
+</svg>
